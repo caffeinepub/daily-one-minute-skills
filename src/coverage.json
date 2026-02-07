@@ -1,0 +1,44 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-07T13:57:20.780Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 1,
+    "implemented": 1,
+    "items": [
+      {
+        "id": "REQ-17",
+        "summary": "Fix the deployment configuration so the app domain/slug passes the platform validation rule: 5–50 characters and only letters, numbers, and hyphens (no spaces). Then rerun the build + deploy pipeline so a new Open/Preview link is generated for the user.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/lib/slug.ts",
+          "frontend/src/components/DeploymentInfo.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/lib/slug.ts",
+          "frontend/src/components/DeploymentInfo.tsx",
+          "frontend/src/App.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "build-request.json",
+    "build-template/README.md",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/App.tsx",
+    "frontend/src/components/DeploymentInfo.tsx",
+    "frontend/src/lib/slug.ts",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

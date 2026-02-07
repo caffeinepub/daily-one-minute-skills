@@ -1,0 +1,39 @@
+{
+  "kind": "build_request",
+  "title": "Redeploy and fix deployment domain validation error",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-17",
+      "text": "Fix the deployment configuration so the app domain/slug passes the platform validation rule: 5–50 characters and only letters, numbers, and hyphens (no spaces). Then rerun the build + deploy pipeline so a new Open/Preview link is generated for the user.",
+      "target": "unknown",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "redeploy again",
+          "Domain Daily One Minute Skills must be between 5 and 50 characters and contain only letters, numbers, and hyphens."
+        ]
+      },
+      "acceptanceCriteria": [
+        "The deployment domain/slug used by the deployment pipeline contains only letters, numbers, and hyphens, is 5–50 characters long, and contains no spaces.",
+        "A full build + deploy completes successfully after the domain/slug fix.",
+        "After deployment, the platform surfaces an Open/Preview link to the live app (ic0.app or icp0.io origin) so the user can access it without scrolling to older messages."
+      ]
+    }
+  ],
+  "constraints": [
+    "Respect the single-actor backend architecture; keep all Motoko logic in backend/main.mo.",
+    "Do not edit frontend immutable paths: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui.",
+    "Use English for any user-facing text."
+  ],
+  "nonGoals": [
+    "Adding new product features (skills, onboarding, streaks, favorites, etc.).",
+    "Changing the app’s UI beyond what is necessary to validate/access the live deployment."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

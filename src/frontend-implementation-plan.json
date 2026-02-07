@@ -1,0 +1,33 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Deployment slug validation visibility and live link surfacing",
+  "requirements": [
+    {
+      "id": "REQ-17",
+      "summary": "Surface a valid deployment Open/Preview link in the UI and add client-side domain/slug validation + suggested compliant slug to help resolve platform domain validation errors.",
+      "acceptanceCriteria": [
+        "The deployment domain/slug used by the deployment pipeline contains only letters, numbers, and hyphens, is 5–50 characters long, and contains no spaces.",
+        "A full build + deploy completes successfully after the domain/slug fix.",
+        "After deployment, the platform surfaces an Open/Preview link to the live app (ic0.app or icp0.io origin) so the user can access it without scrolling to older messages."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/lib/slug.ts",
+          "operation": "create",
+          "description": "Add a small utility to (1) validate slugs against the platform rule (5–50 chars, letters/numbers/hyphens only) and (2) generate a suggested compliant slug from a display name (e.g., app title) for use in the diagnostics UI."
+        },
+        {
+          "path": "frontend/src/components/DeploymentInfo.tsx",
+          "operation": "modify",
+          "description": "Enhance DeploymentInfo to prominently present an actionable Open/Preview link when running on an ic0.app/icp0.io origin, include a copy-to-clipboard affordance, and show whether the current subdomain/slug appears to satisfy the platform validation rule (with a suggested compliant slug when it does not)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Adjust the main diagnostics layout copy so the live Open/Preview link (shown in DeploymentInfo) is clearly the primary way to access the deployed app, without adding new routes or features."
+        }
+      ]
+    }
+  ]
+}

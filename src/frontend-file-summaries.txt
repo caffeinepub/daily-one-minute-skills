@@ -1,0 +1,8 @@
+{
+  "frontend/src/App.tsx": "Main application component with error boundary that catches runtime crashes; updated header copy to direct users to the live app link displayed in DeploymentInfo.",
+  "frontend/src/components/DeploymentInfo.tsx": "Enhanced deployment info component that prominently displays a live app Open/Preview link with copy-to-clipboard functionality, validates the current deployment slug, and shows technical details about the deployment environment.",
+  "frontend/src/components/RuntimeDiagnostics.tsx": "Diagnostics component that checks Internet Identity initialization, backend actor connectivity, and identity status, displaying detailed error information with clear attribution.",
+  "frontend/src/hooks/useQueries.ts": "Placeholder file for React Query hooks that will encapsulate backend operations once backend methods are implemented.",
+  "frontend/src/index.css": "Global stylesheet with Tailwind directives and OKLCH color system defining CSS variables for light and dark modes, including all semantic color tokens for the design system.",
+  "frontend/src/lib/slug.ts": "Utility functions for validating deployment slugs against platform requirements (5-50 chars, letters/numbers/hyphens only) and generating compliant slugs from display names."
+}

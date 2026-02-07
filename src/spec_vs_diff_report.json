@@ -1,0 +1,79 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-07T13:57:20.778Z",
+  "summary": "The diff adds frontend utilities and UI to display deployment information and validate/generate slugs at runtime, but it does not show any changes to the actual deployment configuration/pipeline that would fix the platform domain/slug validation error required by REQ-17.",
+  "missing_requirements": [
+    {
+      "id": "REQ-17",
+      "requirement": "Fix the deployment configuration so the app domain/slug passes the platform validation rule (5–50 chars, only letters/numbers/hyphens, no spaces) and rerun build+deploy so a new Open/Preview link is generated.",
+      "reason": "No evidence of any deployment configuration or pipeline change that would alter the deployment domain/slug; changes are limited to frontend runtime validation/display helpers. The diff also cannot evidence that a build+deploy was rerun or that a new platform Open/Preview link was generated.",
+      "evidence": [
+        "frontend/src/lib/slug.ts",
+        "frontend/src/components/DeploymentInfo.tsx",
+        "frontend/src/App.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Frontend slug validation and slug generation utilities (including extracting slug from hostname).",
+      "reason": "REQ-17 is about fixing the deployment configuration/pipeline slug; adding frontend runtime helpers to validate/generate slugs is not requested and does not itself change the deployed domain/slug.",
+      "evidence": [
+        "frontend/src/lib/slug.ts",
+        "frontend/src/components/DeploymentInfo.tsx"
+      ]
+    },
+    {
+      "description": "New/expanded DeploymentInfo UI that prominently shows an 'Open App' link, copy-to-clipboard, and deployment environment details.",
+      "reason": "REQ-17 asks to fix the deployment slug and rerun deployment so the platform provides the Open/Preview link; adding new UI to surface a link in-app is not requested.",
+      "evidence": [
+        "frontend/src/components/DeploymentInfo.tsx",
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "description": "Runtime diagnostics component that checks Internet Identity initialization, backend actor connectivity, and identity status with detailed error attribution.",
+      "reason": "Not requested by REQ-17 and adds new diagnostic functionality beyond deployment slug configuration.",
+      "evidence": [
+        "frontend-file-summaries.txt (mentions frontend/src/components/RuntimeDiagnostics.tsx)"
+      ]
+    },
+    {
+      "description": "React error boundary that renders a full-page runtime error screen including stack traces and component stacks.",
+      "reason": "Not requested by REQ-17; adds new error handling UI/behavior unrelated to deployment slug configuration.",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "description": "Placeholder React Query hooks file (useQueries.ts).",
+      "reason": "Not requested by REQ-17 and unrelated to fixing deployment slug validation.",
+      "evidence": [
+        "frontend-file-summaries.txt (mentions frontend/src/hooks/useQueries.ts)"
+      ]
+    },
+    {
+      "description": "Large update to global CSS/theme tokens (Tailwind directives and OKLCH color system).",
+      "reason": "Not requested by REQ-17 and constitutes UI/styling changes beyond what is necessary to fix deployment slug configuration.",
+      "evidence": [
+        "frontend-file-summaries.txt (mentions frontend/src/index.css)"
+      ]
+    },
+    {
+      "description": "Project state updated/claims many product features (favorites, streaks, onboarding, monetization, etc.).",
+      "reason": "Explicitly listed as non-goals in the BuildRequest; while not necessarily implemented, this change introduces unrequested feature claims into project metadata.",
+      "evidence": [
+        "project_state.json"
+      ]
+    }
+  ],
+  "confidence": 0.78,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/src/App.tsx",
+    "frontend/src/components/DeploymentInfo.tsx",
+    "frontend/src/lib/slug.ts",
+    "project_state.json"
+  ]
+}

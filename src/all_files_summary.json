@@ -1,0 +1,18 @@
+{
+  "backend/main.mo": "Defines an empty Motoko actor with no methods.",
+  "feature_evidence.json": "Describes a feature report focused on deployment slug validation and lists related frontend files and components.",
+  "frontend-file-summaries.txt": "Contains short summaries of several frontend files including App, components, hooks, styles, and slug utilities.",
+  "frontend/index.css": "Tailwind-based global stylesheet defining OKLCH color variables for light and dark modes.",
+  "frontend/index.html": "HTML entry point that mounts the React app and loads main.tsx.",
+  "frontend/src/App.tsx": "Main React app with an error boundary and layout including DeploymentInfo and RuntimeDiagnostics.",
+  "frontend/src/components/DeploymentInfo.tsx": "Displays deployment status, validates domain slugs, and provides open/copy actions for the live app URL.",
+  "frontend/src/components/RuntimeDiagnostics.tsx": "Runs checks for Internet Identity, backend actor connectivity, and user identity, showing diagnostic results.",
+  "frontend/src/hooks/useActor.ts": "Creates and manages a backend actor instance using React Query, updating when identity changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides Internet Identity authentication context, loading and managing identities via AuthClient.",
+  "frontend/src/hooks/useQueries.ts": "Placeholder for future React Query hooks once backend methods are added.",
+  "frontend/src/index.css": "Defines Tailwind layers and extensive OKLCH theme variables for light/dark modes plus base styling for borders and body colors.",
+  "frontend/src/lib/slug.ts": "Provides utilities to validate, generate, and extract URL‑safe deployment slugs with strict character and length rules.",
+  "frontend/src/main.tsx": "Bootstraps the React app, wrapping it with React Query and Internet Identity providers before rendering App.",
+  "frontend/tailwind.config.js": "Configures Tailwind with custom OKLCH color tokens, animations, container settings, and plugins for typography, container queries, and animations.",
+  "project_state.json": "Stores project metadata, features, issues, and planning details for a daily micro‑skill mobile app."
+}

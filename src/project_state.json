@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 7,
+  "summary": "Mobile app “Daily One-Minute Skills” that teaches users one extremely short, actionable micro-skill per day via a 60-second video/animation, supports Try-It-Now actions, favorites library, categories, streaks/levels, progress summaries, and friendly optional notifications; includes onboarding, daily skill delivery logic, and monetization options.",
+  "architectural_notes": [
+    "Mobile app concept: deliver exactly one new micro-skill per day with short description, 60-second media, and a quick “Try It Now” action.",
+    "Core engagement loops include favorites library, category browsing, streaks/levels, progress summaries, and optional friendly notifications.",
+    "Monetization planned: optional subscription and/or ads."
+  ],
+  "known_issues": [
+    "Deployment/build error prevented successful deployment; no live URL is available until deployment succeeds.",
+    "Users cannot access/find the live app URL via the chat UI; redeploy may be needed to re-surface the Open/Preview link.",
+    "Deployment/config validation error: domain name \"Daily One Minute Skills\" rejected (must be 5–50 chars; only letters, numbers, hyphens)."
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-seed-the-app-with-10-20-example-daily-skills-across-the-requested-categories-life-hacks-tech-tricks-fitness-creativity-social-skills-household-skills-each-including-title-1-2-sentence-description-category-3-6-concise-try-it-now-steps-and-a-placeholder-media-asset-url-until-real-video-animation-assets-are-added",
+      "title": "Seed the app with 10–20 example daily skills across the requested categories (Life Hacks, Tech Tricks, Fitness, Creativity, Social Skills, Household Skills), each including: title, 1–2 sentence description, category, 3–6 concise “Try It Now” steps, and a placeholder media asset URL (until real video/animation assets are added).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-home-screen-ui-to-show-today-s-1-minute-skill-with-title-short-description-category-embedded-60-second-video-animation-player-or-a-clear-placeholder-state-and-a-prominent-try-it-now-action-that-reveals-the-quick-steps-and-allows-marking-the-skill-as-completed-for-the-day",
+      "title": "Build the Home screen UI to show Today’s 1-minute skill with: title, short description, category, embedded 60-second video/animation player (or a clear placeholder state), and a prominent “Try It Now” action that reveals the quick steps and allows marking the skill as completed for the day.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-skill-library-feature-allow-users-to-favorite-unfavorite-any-skill-from-home-and-browse-views-and-provide-a-library-screen-to-view-filter-by-category-and-remove-favorites",
+      "title": "Implement the Skill Library feature: allow users to favorite/unfavorite any skill (from Home and browse views), and provide a Library screen to view, filter (by category), and remove favorites.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-category-browsing-provide-a-categories-or-browse-screen-that-lists-categories-and-lets-users-view-skills-by-category-with-a-simple-search-filter-for-skill-title-keywords",
+      "title": "Add category browsing: provide a Categories (or Browse) screen that lists categories and lets users view skills by category, with a simple search/filter for skill title keywords.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-streak-leveling-track-daily-completion-current-streak-best-streak-and-a-simple-level-system-e-g-xp-per-completed-day-with-a-progress-screen-showing-current-level-streak-status-and-recent-completion-history",
+      "title": "Implement streak + leveling: track daily completion, current streak, best streak, and a simple level system (e.g., XP per completed day) with a Progress screen showing current level, streak status, and recent completion history.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-display-progress-summaries-such-as-you-learned-12-skills-this-month-including-at-minimum-skills-completed-this-month-skills-completed-all-time-and-a-simple-month-by-month-view-for-the-last-3-6-months",
+      "title": "Generate and display progress summaries such as “You learned 12 skills this month,” including at minimum: skills completed this month, skills completed all-time, and a simple month-by-month view for the last 3–6 months.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-and-implement-onboarding-flow-first-time-experience-that-explains-the-value-proposition-lets-users-choose-preferred-categories-optional-and-offers-an-optional-light-daily-reminder-opt-in-ensure-onboarding-can-be-skipped-and-revisited-in-settings",
+      "title": "Design and implement onboarding flow: first-time experience that explains the value proposition, lets users choose preferred categories (optional), and offers an optional light daily reminder opt-in. Ensure onboarding can be skipped and revisited in Settings.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-an-optional-light-friendly-reminder-system-that-works-within-web-constraints-support-in-app-reminders-e-g-a-dismissible-banner-when-the-user-hasn-t-completed-today-s-skill-and-optional-browser-notification-api-scheduling-cues-client-side-where-available-without-spamming-at-most-1-reminder-per-day",
+      "title": "Implement an optional “light, friendly” reminder system that works within web constraints: support in-app reminders (e.g., a dismissible banner when the user hasn’t completed today’s skill) and optional browser Notification API scheduling cues (client-side) where available, without spamming (at most 1 reminder per day).",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-authentication-via-internet-identity-so-progress-favorites-and-preferences-are-stored-per-user-principal-ensure-the-app-functions-in-a-read-only-demo-mode-when-not-logged-in-view-today-s-skill-and-browse-skills-but-prompt-to-sign-in-to-save-track",
+      "title": "Add authentication via Internet Identity so progress, favorites, and preferences are stored per user principal; ensure the app functions in a read-only/demo mode when not logged in (view today’s skill and browse skills, but prompt to sign in to save/track).",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-simple-monetization-surface-a-premium-upsell-screen-and-settings-toggle-that-reflects-a-backend-premium-flag-no-external-payments-required-and-optionally-allow-sponsored-skill-slots-in-the-skill-catalog-as-a-non-invasive-monetization-concept",
+      "title": "Add a simple monetization surface: a Premium upsell screen and Settings toggle that reflects a backend “premium” flag (no external payments required), and optionally allow “sponsored skill” slots in the skill catalog as a non-invasive monetization concept.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-coherent-fun-beginner-friendly-visual-theme-and-apply-it-consistently-across-all-screens-home-browse-categories-skill-detail-library-progress-settings-onboarding-avoid-blue-purple-as-primary-brand-colors-define-typography-spacing-and-a-small-set-of-reusable-ui-patterns-cards-badges-for-categories-streak-level-indicators",
+      "title": "Create a coherent, fun, beginner-friendly visual theme and apply it consistently across all screens (Home, Browse/Categories, Skill detail, Library, Progress, Settings, Onboarding). Avoid blue/purple as primary brand colors. Define typography, spacing, and a small set of reusable UI patterns (cards, badges for categories, streak/level indicators).",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-and-integrate-static-image-assets-needed-for-a-polished-ui-app-logo-category-icons-and-an-optional-lightweight-home-hero-illustration-store-them-in-frontend-public-assets-generated-and-use-them-in-navigation-onboarding-category-lists",
+      "title": "Create and integrate static image assets needed for a polished UI: app logo, category icons, and an optional lightweight home hero illustration; store them in frontend/public/assets/generated and use them in navigation/onboarding/category lists.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-retry-the-full-build-deploy-pipeline-for-the-existing-app-and-on-success-provide-the-live-canister-based-app-url",
+      "title": "Retry the full build + deploy pipeline for the existing app and, on success, provide the live canister-based app URL.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-if-the-retry-fails-capture-and-present-the-exact-failing-step-and-error-output-build-vs-deploy-frontend-vs-backend-and-implement-the-minimal-code-config-fix-needed-so-that-a-subsequent-retry-deploy-succeeds",
+      "title": "If the retry fails, capture and present the exact failing step and error output (build vs deploy; frontend vs backend) and implement the minimal code/config fix needed so that a subsequent retry deploy succeeds.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-deployment-configuration-so-the-app-domain-slug-passes-the-platform-validation-rule-5-50-characters-and-only-letters-numbers-and-hyphens-no-spaces-then-rerun-the-build-deploy-pipeline-so-a-new-open-preview-link-is-generated-for-the-user",
+      "title": "Fix the deployment configuration so the app domain/slug passes the platform validation rule: 5–50 characters and only letters, numbers, and hyphens (no spaces). Then rerun the build + deploy pipeline so a new Open/Preview link is generated for the user.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Build Home screen to display Today’s 1-minute skill (description + 60s video/animation + “Try It Now” action)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Implement Skill Library with ability to save favorites and view/manage saved skills",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Add skill categorization and browsing/filtering by category (e.g., Life Hacks, Tech Tricks, Fitness, Creativity, Social Skills, Household)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Create streak + leveling system to encourage daily use",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Generate user progress summaries (e.g., “You learned 12 skills this month”) and display progress insights",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Add optional light, friendly notification system for daily skill reminders (non-spammy)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Design and implement user onboarding flow (value prop, preferences, notification opt-in)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Implement daily skill generation/delivery logic (one new micro-skill per day; short, actionable content with media)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Add monetization options (optional subscription and/or ads)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Implement the core data model and persistence in the Motoko backend for: skills (id, title, short description, category, media URL/type, try-it-now steps), daily skill selection (one skill per calendar day), user profiles (createdAt, preferences, notification opt-in), favorites (per-user saved skills), and progress (completed days, streak, level/xp, monthly counts).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Create daily skill delivery logic so that each calendar day has exactly one “Today” skill for all users (or consistently per user if preferences are applied), and the same day always resolves to the same skill unless the skill catalog changes. Ensure skills are extremely short and actionable and include a 60-second media asset reference (video or animation).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Daily One-Minute Skills",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
